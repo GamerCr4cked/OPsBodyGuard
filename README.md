@@ -65,4 +65,3 @@ OPsBodyGuard/
 - Author: **ITzGamerCracked_** (aka GC)
 - License: All Rights Reserved — see [LICENSE](LICENSE)
 - `GUIDE.txt` ships inside the plugin resources and is saved read-only into the plugin data folder on first run (functional resource — do not remove from `src/main/resources/`).
-- The standalone history lives in the archived predecessor of this monorepo.

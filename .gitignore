@@ -1,0 +1,81 @@
+# ── Java / Maven (Plugin) ─────────────────────────────
+**/target/
+**/build/
+**/out/
+**/.gradle/
+.idea/
+.settings/
+.classpath
+.project
+*.class
+*.iml
+
+# ── Node (Bot) ────────────────────────────────────────
+**/node_modules/
+**/npm-debug.log*
+
+# ── Secrets (NEVER commit) ────────────────────────────
+**/.env
+**/.env.*
+*.env
+**/.envrc
+!**/.env.example
+!**/*.env.example
+token.json
+*.token
+secrets.json
+secrets.yml
+secrets.yaml
+secrets.toml
+credentials.json
+credentials.properties
+**/*token*.txt
+**/*password*.txt
+**/*secret*.txt
+
+# ── Keys / certificates (server TLS, JWT, etc.) ───────
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+*.keystore
+*.truststore
+
+# ── Test-server runtime data (RCON pw, player data!) ──
+eula.txt
+ops.json
+usercache.json
+whitelist.json
+banned-players.json
+banned-ips.json
+server.properties
+run/
+servers/
+world/
+world_nether/
+world_the_end/
+logs/
+
+# ── Databases (player data) ───────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# ── Backups / archives ────────────────────────────────
+**/CoreAPP.zip
+
+# ── Jekyll / Guide ────────────────────────────────────
+**/_site/
+**/.jekyll-cache/
+**/.jekyll-metadata
+**/vendor/
+
+# ── OS / Editor ───────────────────────────────────────
+Thumbs.db
+.DS_Store
+desktop.ini
+~$*
+*.log

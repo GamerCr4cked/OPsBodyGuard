@@ -2,7 +2,7 @@
 
 Personal **Iron Golem bodyguard system** for Paper servers — players buy guards via Vault economy (per-day or discounted bulk packages), control them with attack modes and GUIs, and their guards follow them everywhere. Part of the **OPs project family** by **ITzGamerCracked_**.
 
-This is a **monorepo**: one repository owns the whole product. The root handles git settings, docs, and composition; each component lives in its own folder with code only. Versioned components use the `<version>-<loader>` naming rule — see `REPO-CREATION-RULES.md` at the Projects root.
+This is a **monorepo**: one repository owns the whole product. The root handles git settings, docs, and composition; each component lives in its own folder with code only. Versioned components use the `<version>-<loader>` naming rule — see `OPs-PROJECT-HANDBOOK.md` at the Projects root.
 
 ## Structure
 

@@ -59,6 +59,7 @@ OPsBodyGuard/
 ## Internal documentation ([`docs/`](docs/))
 
 - [`PLUGIN-README-v3.0.0-ARCHIVED.md`](docs/PLUGIN-README-v3.0.0-ARCHIVED.md) — the complete archived standalone guide (v3.0.0): every config key, GUI flow, discount table, server-owner balance tips
+- [`ISSUES.md`](docs/ISSUES.md) — code-audit findings & fixes log
 
 ## Notes
 

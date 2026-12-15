@@ -56,7 +56,7 @@ public class GuardManager {
 
             // Set health
             double health = plugin.getConfig().getDouble("guard.health", 100);
-            entity.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(health);
+            entity.getAttribute(Attribute.MAX_HEALTH).setBaseValue(health);
             entity.setHealth(health);
 
             // Make it not naturally aggressive

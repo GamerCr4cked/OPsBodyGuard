@@ -1,68 +1,116 @@
-# 🛡️ OPsBodyGuard
+# OPsBodyGuard
 
-Personal **Iron Golem bodyguard system** for Paper servers — players buy guards via Vault economy (per-day or discounted bulk packages), control them with attack modes and GUIs, and their guards follow them everywhere. Part of the **OPs project family** by **ITzGamerCracked_**.
+OPsBodyGuard adds purchasable Iron Golem bodyguards to Paper servers. Players purchase guard contracts through Vault, choose behavior modes, and manage one or multiple guards through in-game GUIs.
 
-This is a **monorepo**: one repository owns the whole product. The root handles git settings, docs, and composition; each component lives in its own folder with code only. Versioned components use the `<version>-<loader>` naming rule — see `OPs-PROJECT-HANDBOOK.md` at the Projects root.
+The plugin targets **Paper 1.21.x** and requires **Java 21**, **Vault**, and a Vault-compatible economy provider.
 
-## Structure
+> **Known runtime issues:** The existing source audit records two major and two minor open findings. These include cross-world behavior failures and GUI state leaking across player sessions. Review [Known issues](docs/KNOWN-ISSUES.md) before deploying this build on a production server.
+
+## Features
+
+- Per-Minecraft-day or prepaid custom-day guard contracts.
+- Configurable daily price, custom-day range, discounts, and player guard limit.
+- Five guard modes: Aggressive, Neutral, Hostile, Passive, and Custom Attack.
+- Individual and all-guards control GUIs.
+- Optional order toggle with `gstop` and `gattack` chat inputs.
+- Configurable guard health, follow distance, and teleport distance.
+- Vault economy integration.
+- Guard contract data stored in the plugin data directory.
+
+## Requirements
+
+- JDK 21
+- Maven 3.9+
+- Paper 1.21.x
+- Vault
+- A Vault-compatible economy plugin (for example, EssentialsX with its Vault bridge)
+
+## Build
+
+From the repository root:
+
+```bash
+mvn --batch-mode --no-transfer-progress clean verify -f Plugin/1.21-1.21.11-paper/pom.xml
+```
+
+Output:
 
 ```
-OPsBodyGuard/
-├── Plugin/
-│   └── 1.21-1.21.11-paper/      Java plugin source (Maven, Java 21) — src/, pom.xml
-└── docs/                        Internal project documentation
+Plugin/1.21-1.21.11-paper/target/OPsBodyGuard.jar
 ```
 
-## Components
+Vault and the economy provider are server dependencies and are not bundled into the plugin JAR.
 
-| Component | Stack | Requirements | Build |
-|-----------|-------|--------------|-------|
-| **Plugin (v3.0.0)** | Java 21, Maven, VaultAPI 1.7.1 | Paper/Spigot 1.21 → 1.21.11, **Vault + an economy plugin** (EssentialsX, CMI, TheNewEconomy, …) | `cd Plugin/1.21-1.21.11-paper` → `mvn clean package` → `target/` |
+## Commands
 
-## Commands & permissions
+| Command | Alias | Description |
+| --- | --- | --- |
+| `/guardbuy` | `/gb` | Open the bodyguard shop |
+| `/guardcontrol` | `/gc` | Open guard control |
+| `/guardall` | `/ga` | Open all-guards control |
+| `/guardcancel` | `/gx` | Cancel all of your guards |
+| `/guardhelp` | `/gh` | Show the in-game guide |
+| `/guardreload` | `/gr` | Reload configuration (admin) |
 
-| Command | Permission | Description |
-|---------|------------|-------------|
-| `/buyguard` | `opsbodyguard.buy` (default: true) | Opens the bodyguard shop GUI |
-| `/greload` | `opsbodyguard.reload` (default: op) | Reloads the plugin config |
+Permissions:
 
-## Payment system
+- `opsbodyguard.default` — player-facing commands; default true.
+- `opsbodyguard.admin` — administrative commands; default op and inherits the default permission.
 
-- **Per-day** — $50,000 per Minecraft day (configurable), auto-deducted even while the player is offline; unpaid = guard removed
-- **Bulk days** — pay upfront for 5–30 days with a linear discount (5 days = 5% → 30 days = 30%): 5d $237.5k · 10d $425k · 15d $600k · 20d $750k · 25d $906.25k · 30d $1.05M (at $50k/day)
+## Payment model
+
+- **Per-day:** charges `price.per-day` when a new Minecraft day begins. If payment fails, the guard is removed.
+- **Custom days:** pays up front for a configurable number of Minecraft days. The discount is interpolated between `custom-days.discount.min-discount` and `max-discount`.
+
+The default configuration uses a price of 50,000 per Minecraft day, custom purchases from 5 to 30 days, and a 5%–30% discount range. Actual pricing is configuration-driven; see [config.yml](Plugin/1.21-1.21.11-paper/src/main/resources/config.yml).
 
 ## Guard modes
 
 | Mode | Behavior |
-|------|----------|
-| **Aggressive** | Attacks ANY entity within 10 blocks (players, mobs, animals) |
-| **Neutral** | Only attacks what you hit first — 50-block chase range |
-| **Hostile** | Only hostile mobs — great for PvE |
-| **Passive** | Never attacks, just follows |
-| **Custom Attack** | Targets one player by name — 50-block relentless hunt |
+| --- | --- |
+| Aggressive | Attacks nearby entities according to the mode's target rules |
+| Neutral | Attacks entities the owner has hit |
+| Hostile | Targets hostile mobs |
+| Passive | Follows without attacking |
+| Custom Attack | Targets a named player |
 
-**Order Toggle** (per-control GUI): once enabled, free chat commands `gstop` / `gattack` (any capitalization) pause/resume attacking of every guard.
+Right-click a guard to open its control GUI. Sneak + right-click to manage all guards together. When Order Toggle is enabled, `gstop` pauses attacks and `gattack` resumes them.
 
-## Guard behavior
+## Runtime data
 
-- Follows within 10 blocks, teleports to the owner at 15+; 100 HP (configurable)
-- Despawns on logout, respawns on login, **persists through server restarts**
-- Max 5 guards per player (configurable, `-1` = unlimited)
-- Right-click a guard → control GUI; sneak+right-click → control **all** guards at once
+The plugin saves guard contract data in `guards.yml` inside its plugin data directory. Runtime state and spawned entity restoration have known issues; see [Known issues](docs/KNOWN-ISSUES.md) before relying on restart persistence.
 
-## Component folders
+## Repository layout
 
-| Folder | Built on | Verified through | Loaders |
-|--------|----------|------------------|---------|
-| `Plugin/1.21-1.21.11-paper` | 1.21 | 1.21.11 | paper |
+```
+.
+├── .github/workflows/       # Java 21 build validation
+├── Plugin/
+│   └── 1.21-1.21.11-paper/
+│       ├── pom.xml
+│       └── src/main/
+│           ├── java/com/opsbodyguard/
+│           │   ├── commands/
+│           │   ├── guard/
+│           │   ├── gui/
+│           │   ├── listeners/
+│           │   ├── manager/
+│           │   └── utils/
+│           └── resources/   # plugin.yml, config.yml, shipped GUIDE.txt
+├── docs/                    # Architecture, development, known issues
+├── bin/legacy/              # Superseded standalone manual
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-## Internal documentation ([`docs/`](docs/))
+## Documentation
 
-- [`PLUGIN-README-v3.0.0-ARCHIVED.md`](docs/PLUGIN-README-v3.0.0-ARCHIVED.md) — the complete archived standalone guide (v3.0.0): every config key, GUI flow, discount table, server-owner balance tips
-- [`ISSUES.md`](docs/ISSUES.md) — code-audit findings & fixes log
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development and validation](docs/DEVELOPMENT.md)
+- [Known issues and audit findings](docs/KNOWN-ISSUES.md)
+- [Packaged player/server guide](Plugin/1.21-1.21.11-paper/src/main/resources/GUIDE.txt)
 
-## Notes
+## License
 
-- Author: **ITzGamerCracked_** (aka GC)
-- License: All Rights Reserved — see [LICENSE](LICENSE)
-- `GUIDE.txt` ships inside the plugin resources and is saved read-only into the plugin data folder on first run (functional resource — do not remove from `src/main/resources/`).
+All rights reserved. See [LICENSE](LICENSE).

@@ -1,81 +1,36 @@
-# ── Java / Maven (Plugin) ─────────────────────────────
+# Maven output
 **/target/
-**/build/
-**/out/
-**/.gradle/
+
+# Java / IDE
+*.class
+*.iml
 .idea/
+.vscode/
 .settings/
 .classpath
 .project
-*.class
-*.iml
 
-# ── Node (Bot) ────────────────────────────────────────
-**/node_modules/
-**/npm-debug.log*
-
-# ── Secrets (NEVER commit) ────────────────────────────
-**/.env
-**/.env.*
-*.env
-**/.envrc
-!**/.env.example
-!**/*.env.example
-token.json
-*.token
-secrets.json
-secrets.yml
-secrets.yaml
-secrets.toml
-credentials.json
-credentials.properties
-**/*token*.txt
-**/*password*.txt
-**/*secret*.txt
-
-# ── Keys / certificates (server TLS, JWT, etc.) ───────
-*.pem
-*.key
-*.crt
-*.p12
-*.jks
-*.keystore
-*.truststore
-
-# ── Test-server runtime data (RCON pw, player data!) ──
-eula.txt
-ops.json
-usercache.json
-whitelist.json
-banned-players.json
-banned-ips.json
-server.properties
-run/
-servers/
-world/
-world_nether/
-world_the_end/
-logs/
-
-# ── Databases (player data) ───────────────────────────
+# Runtime databases and local data
 *.db
 *.sqlite
 *.sqlite3
 *.db-wal
 *.db-shm
 
-# ── Backups / archives ────────────────────────────────
-**/CoreAPP.zip
+# Local secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.truststore
+secrets.*
+credentials.*
 
-# ── Jekyll / Guide ────────────────────────────────────
-**/_site/
-**/.jekyll-cache/
-**/.jekyll-metadata
-**/vendor/
-
-# ── OS / Editor ───────────────────────────────────────
-Thumbs.db
+# Operating system files
 .DS_Store
+Thumbs.db
 desktop.ini
-~$*
-*.log

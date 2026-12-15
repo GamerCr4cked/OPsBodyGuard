@@ -1,7 +1,10 @@
-# OPsBodyGuard — Issues & Findings
+# Known issues and audit findings
 
-> Per-product issue log (see the root `OPs-PROJECT-HANDBOOK.md`, §II.5). Every finding documents **Where · Which · Why · How · What's the matter** plus a severity and status.
-> Audit origin: full-project hard audit 2026-11-10 (compliance) + source-level code audit 2026-11-10 (all 17 Java sources + `plugin.yml` read line-by-line).
+This document preserves the source-level audit findings recorded on 2026-11-10. They have not all been revalidated against the current branch; treat them as unresolved until each is reproduced, fixed, and tested.
+
+**Open findings:** two major functional issues and two minor issues were recorded. They concern cross-world guard behavior, GUI state cleanup on quit, persistent entity restoration across restarts, and mutation of shared state from the async chat thread.
+
+The detailed findings and false-alarm closures from the original audit follow.
 
 ## 1. Behavior task crashes cross-world — `distance()` between entities in different worlds
 

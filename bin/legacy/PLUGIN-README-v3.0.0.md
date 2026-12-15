@@ -1,3 +1,11 @@
+# Historical standalone manual (v3.0.0)
+
+This document is retained for historical reference only. Its commands, permissions, and some behavior descriptions are outdated.
+
+The current player/server guide is packaged as [GUIDE.txt](../../Plugin/1.21-1.21.11-paper/src/main/resources/GUIDE.txt). Current project documentation is in the repository README and `docs/`.
+
+---
+
 # ===============================================
 #        OPsBodyGuard Plugin v3 - Full Guide
 # ===============================================
